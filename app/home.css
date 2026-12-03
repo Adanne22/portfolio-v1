@@ -40,7 +40,6 @@
 
 .identity-avatar img {
   object-fit: cover;
-
 }
 
 .theme-toggle {
@@ -130,7 +129,9 @@
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
 .pill-primary {
@@ -228,7 +229,8 @@
 }
 
 .selected-work .work-when-expanded,
-.selected-work:has(.work-disclosure[open]) :is(.work-when-collapsed, .work-heading > .work-indicator),
+.selected-work:has(.work-disclosure[open])
+  :is(.work-when-collapsed, .work-heading > .work-indicator),
 .work-disclosure:not([open]) .all-work-grid,
 .work-disclosure[open] + .work-selected {
   display: none;
@@ -369,9 +371,15 @@
     line-height: 1;
     pointer-events: none;
     transform: translate(-50%, -50%);
+    animation: project-view-enter 180ms ease-out;
   }
 
- 
+  @keyframes project-view-enter {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+  }
 }
 
 .project-preview {
@@ -470,6 +478,23 @@
   line-height: 1.46;
 }
 
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .word-fill {
+      --word-fill: calc(
+        clamp(0, var(--words-filled) - var(--word-index), 1) * 100%
+      );
+      background-image: linear-gradient(
+        to right,
+        var(--foreground) var(--word-fill),
+        light-dark(#929292, #747474) var(--word-fill)
+      );
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
 .career-section {
   margin-top: 112px;
 }
@@ -498,9 +523,11 @@
 }
 
 .brand-chip {
+  --brand-mark-size: 22px;
+  --brand-gap: 6px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--brand-gap);
   margin-inline: 2px;
   padding: 3px 10px;
   border: 1px solid var(--border);
@@ -520,13 +547,38 @@ a.brand-chip:hover {
 .brand-mark {
   position: relative;
   display: grid;
-  width: 22px;
-  height: 22px;
+  width: var(--brand-mark-size);
+  height: var(--brand-mark-size);
   flex: none;
   place-items: center;
   overflow: hidden;
   border-radius: 6px;
-  font: 700 14px/1 Arial, sans-serif;
+  font:
+    700 14px/1 Arial,
+    sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .brand-chip :is(.brand-mark, .brand-chip-label) {
+    position: relative;
+    inset-inline-start: 0;
+  }
+
+  .brand-chip[data-mark-settled="true"] :is(.brand-mark, .brand-chip-label) {
+    transition: inset-inline-start 900ms ease-in-out 140ms;
+  }
+
+  .brand-chip .brand-mark {
+    z-index: 1;
+  }
+
+  .brand-chip[data-mark-settled="false"] .brand-mark {
+    inset-inline-start: calc(100% - var(--brand-mark-size));
+  }
+
+  .brand-chip[data-mark-settled="false"] .brand-chip-label {
+    inset-inline-start: calc(-1 * (var(--brand-mark-size) + var(--brand-gap)));
+  }
 }
 
 .brand-kuda {
@@ -777,7 +829,7 @@ a.brand-chip:hover {
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .personal-photos li {
-    transition: translate 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: translate 1500ms ease-in-out;
   }
 
   .personal-photos[data-spread="false"] li:nth-child(1) {
@@ -1018,7 +1070,8 @@ a.brand-chip:hover {
   color: var(--ink-muted);
 }
 
-.work-tile[data-surface] :is(.work-tile-title, .work-tile-title svg, .project-open) {
+.work-tile[data-surface]
+  :is(.work-tile-title, .work-tile-title svg, .project-open) {
   color: #fff;
 }
 
@@ -1051,11 +1104,15 @@ a.brand-chip:hover {
   object-position: left center;
 }
 
-.work-tile:is([data-surface="kippa"], [data-surface="axia"]) .project-preview img {
+.work-tile:is([data-surface="kippa"], [data-surface="axia"])
+  .project-preview
+  img {
   object-fit: contain;
 }
 
-.work-tile:is([data-surface="kippa"], [data-surface="axia"]) .project-preview > [data-grain-image] {
+.work-tile:is([data-surface="kippa"], [data-surface="axia"])
+  .project-preview
+  > [data-grain-image] {
   transform: translateY(-2%) scale(1.13);
 }
 
@@ -1202,7 +1259,11 @@ a.brand-chip:hover {
   }
 
   @keyframes work-appear {
-    from { opacity: 0.45; }
-    to { opacity: 1; }
+    from {
+      opacity: 0.45;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
