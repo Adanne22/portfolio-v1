@@ -123,7 +123,9 @@ export const caseStudies = {
 } satisfies Record<string, CaseStudy>;
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
-  return Object.hasOwn(caseStudies, slug) ? caseStudies[slug as CaseStudySlug] : undefined;
+  return Object.hasOwn(caseStudies, slug)
+    ? caseStudies[slug as CaseStudySlug]
+    : undefined;
 }
 
 export function caseStudyPath(slug: CaseStudySlug) {

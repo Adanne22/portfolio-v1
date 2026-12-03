@@ -13,9 +13,11 @@ export function Asset({
   grainDelay?: number;
 }) {
   const src = `/images/figma/${asset}.webp`;
-  return grainDelay === undefined
-    ? <Image src={src} alt={alt} fill sizes={sizes} />
-    : <GrainImage src={src} alt={alt} sizes={sizes} delay={grainDelay} />;
+  return grainDelay === undefined ? (
+    <Image src={src} alt={alt} fill sizes={sizes} />
+  ) : (
+    <GrainImage src={src} alt={alt} sizes={sizes} delay={grainDelay} />
+  );
 }
 
 export function PhoneMockup({

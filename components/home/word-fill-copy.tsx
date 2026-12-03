@@ -10,7 +10,10 @@ import { WordFillScroll } from "./word-fill-scroll";
 export function WordFillCopy({ children }: { children: ReactNode }) {
   let wordCount = 0;
   const paragraphs = Children.map(children, (paragraph) => {
-    if (!isValidElement<{ children?: ReactNode }>(paragraph) || paragraph.type !== "p") {
+    if (
+      !isValidElement<{ children?: ReactNode }>(paragraph) ||
+      paragraph.type !== "p"
+    ) {
       return paragraph;
     }
 
@@ -26,7 +29,9 @@ export function WordFillCopy({ children }: { children: ReactNode }) {
           >
             {token}
           </span>
-        ) : token,
+        ) : (
+          token
+        ),
       );
     });
 

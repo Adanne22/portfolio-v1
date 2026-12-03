@@ -20,14 +20,18 @@ export function BrandChip({
 
   return (
     <Element
-      ref={(element: HTMLElement | null) => { chip.current = element; }}
+      ref={(element: HTMLElement | null) => {
+        chip.current = element;
+      }}
       className="brand-chip"
       data-mark-settled={isInView}
       href={href}
       target={href ? "_blank" : undefined}
       rel={href ? "noreferrer" : undefined}
     >
-      <span className={`brand-mark brand-${kind}`} aria-hidden="true">{mark}</span>
+      <span className={`brand-mark brand-${kind}`} aria-hidden="true">
+        {mark}
+      </span>
       <span className="brand-chip-label">{children}</span>
     </Element>
   );

@@ -9,7 +9,8 @@ import WorkSection from "@/components/home/work-section";
 import "./home.css";
 
 const contact = "mailto:princesskarencummings@gmail.com";
-const resume = "https://drive.google.com/file/d/1xsAmx2fE68aMkMf0Y1bDPzGBs1sgTmmM/view";
+const resume =
+  "https://drive.google.com/file/d/1xsAmx2fE68aMkMf0Y1bDPzGBs1sgTmmM/view";
 
 export default function Home() {
   return (

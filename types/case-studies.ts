@@ -11,7 +11,10 @@ type CaseFigure = {
   caption?: string;
   notes?: readonly CaseNote[];
 } & (
-  | { layout: "phones" | "badges" | "artwork" | "offering" | "design-board"; images: readonly CaseImage[] }
+  | {
+      layout: "phones" | "badges" | "artwork" | "offering" | "design-board";
+      images: readonly CaseImage[];
+    }
   | { layout: "website-devices"; desktop: CaseImage; mobile?: CaseImage }
 );
 
@@ -42,4 +45,5 @@ export type CaseStudy = {
 
 export type TocLink = Pick<CaseSection, "id" | "label">;
 
-export type CaseStudySlug = keyof typeof import("@/app/case-studies/catalog").caseStudies;
+export type CaseStudySlug =
+  keyof typeof import("@/app/case-studies/catalog").caseStudies;

@@ -11,7 +11,11 @@ export function ProjectGallery({ children }: { children: ReactNode }) {
       <div className="project-gallery-viewport">
         <div className="project-gallery-track">
           <div className="project-gallery-group">{children}</div>
-          <div className="project-gallery-group project-gallery-repeat" aria-hidden="true" inert>
+          <div
+            className="project-gallery-group project-gallery-repeat"
+            aria-hidden="true"
+            inert
+          >
             {children}
           </div>
         </div>
@@ -22,7 +26,11 @@ export function ProjectGallery({ children }: { children: ReactNode }) {
         aria-label={paused ? "Play project marquee" : "Pause project marquee"}
         onClick={() => setPaused(!paused)}
       >
-        {paused ? <Play aria-hidden="true" size={16} /> : <Pause aria-hidden="true" size={16} />}
+        {paused ? (
+          <Play aria-hidden="true" size={16} />
+        ) : (
+          <Pause aria-hidden="true" size={16} />
+        )}
       </button>
     </div>
   );

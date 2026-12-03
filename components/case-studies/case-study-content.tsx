@@ -109,8 +109,6 @@ export function CaseStudyContent({
                 {title ?? label}
               </h2>
 
-
-              
               {blocks.map((block, index) => (
                 <Content
                   key={index}

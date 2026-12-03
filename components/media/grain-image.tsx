@@ -11,7 +11,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const ease = gsap.parseEase("power3.out");
 
-function createRenderer(canvas: HTMLCanvasElement, image: HTMLImageElement, step: number, grain: number) {
+function createRenderer(
+  canvas: HTMLCanvasElement,
+  image: HTMLImageElement,
+  step: number,
+  grain: number,
+) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const width = (canvas.width = Math.round(image.clientWidth * dpr));
   const height = (canvas.height = Math.round(image.clientHeight * dpr));
@@ -27,12 +32,16 @@ function createRenderer(canvas: HTMLCanvasElement, image: HTMLImageElement, step
   const { objectFit, objectPosition } = getComputedStyle(image);
   const horizontalScale = width / image.naturalWidth;
   const verticalScale = height / image.naturalHeight;
-  const scale = objectFit === "contain"
-    ? Math.min(horizontalScale, verticalScale)
-    : Math.max(horizontalScale, verticalScale);
+  const scale =
+    objectFit === "contain"
+      ? Math.min(horizontalScale, verticalScale)
+      : Math.max(horizontalScale, verticalScale);
   const drawWidth = objectFit === "fill" ? width : image.naturalWidth * scale;
-  const drawHeight = objectFit === "fill" ? height : image.naturalHeight * scale;
-  const [positionX, positionY] = objectPosition.split(" ").map((value) => parseFloat(value) / 100);
+  const drawHeight =
+    objectFit === "fill" ? height : image.naturalHeight * scale;
+  const [positionX, positionY] = objectPosition
+    .split(" ")
+    .map((value) => parseFloat(value) / 100);
   const offsetX = (width - drawWidth) * (positionX ?? 0.5);
   const offsetY = (height - drawHeight) * (positionY ?? 0.5);
 
@@ -43,7 +52,14 @@ function createRenderer(canvas: HTMLCanvasElement, image: HTMLImageElement, step
   const centerX = width / 2;
   const centerY = height / 2;
   const jitter = width * 0.4;
-  const grains: { x: number; y: number; startX: number; startY: number; delay: number; color: number }[] = [];
+  const grains: {
+    x: number;
+    y: number;
+    startX: number;
+    startY: number;
+    delay: number;
+    color: number;
+  }[] = [];
 
   for (let y = 0; y < height; y += spacing) {
     for (let x = 0; x < width; x += spacing) {
@@ -57,7 +73,8 @@ function createRenderer(canvas: HTMLCanvasElement, image: HTMLImageElement, step
         startX: centerX + (x - centerX) * zoom + (Math.random() - 0.5) * jitter,
         startY: centerY + (y - centerY) * zoom + (Math.random() - 0.5) * jitter,
         delay: Math.random() * 0.4,
-        color: pixels[index] | (pixels[index + 1] << 8) | (pixels[index + 2] << 16),
+        color:
+          pixels[index] | (pixels[index + 1] << 8) | (pixels[index + 2] << 16),
       });
     }
   }
@@ -78,13 +95,20 @@ function createRenderer(canvas: HTMLCanvasElement, image: HTMLImageElement, step
       const wobble = Math.sin(p * 9 + startX * 0.37) * amplitude * (1 - e);
       const drawX = Math.trunc(startX + (x - startX) * e);
       const drawY = Math.trunc(startY + (y - startY) * e + wobble);
-      if (drawX < 0 || drawY < 0 || drawX > width - size || drawY > height - size) continue;
+      if (
+        drawX < 0 ||
+        drawY < 0 ||
+        drawX > width - size ||
+        drawY > height - size
+      )
+        continue;
 
       const alpha = Math.trunc(Math.min(1, p * 2.2) * 255);
       const rgba = (color | (alpha << 24)) >>> 0;
       for (let row = 0; row < size; row++) {
         const offset = (drawY + row) * width + drawX;
-        for (let column = 0; column < size; column++) buffer[offset + column] = rgba;
+        for (let column = 0; column < size; column++)
+          buffer[offset + column] = rgba;
       }
     }
     context.putImageData(frame, 0, 0);
@@ -134,7 +158,8 @@ export default function GrainImage({
     }
 
     function playIfReady() {
-      if (finished || timeline || !image.complete || !wrapper.clientWidth) return;
+      if (finished || timeline || !image.complete || !wrapper.clientWidth)
+        return;
       const bounds = card.getBoundingClientRect();
       if (bounds.bottom <= 0 || bounds.top > window.innerHeight * 0.85) return;
       if (!image.naturalWidth) {
@@ -156,8 +181,14 @@ export default function GrainImage({
       }
 
       const state = { progress: 0 };
-      timeline = gsap.timeline({ delay, onComplete: showImage })
-        .to(state, { progress: 1, duration: 1.1, ease: "none", onUpdate: () => render(state.progress) })
+      timeline = gsap
+        .timeline({ delay, onComplete: showImage })
+        .to(state, {
+          progress: 1,
+          duration: 1.1,
+          ease: "none",
+          onUpdate: () => render(state.progress),
+        })
         .to(image, { opacity: 1, duration: 0.35, ease: "power1.inOut" })
         .to(canvas, { opacity: 0, duration: 0.35, ease: "power1.inOut" }, "<");
     }
@@ -227,7 +258,13 @@ export default function GrainImage({
         unoptimized={failedSource === src}
         onError={() => setFailedSource(src)}
       />
-      <canvas ref={canvasRef} className={styles.canvas} width={0} height={0} aria-hidden="true" />
+      <canvas
+        ref={canvasRef}
+        className={styles.canvas}
+        width={0}
+        height={0}
+        aria-hidden="true"
+      />
     </div>
   );
 }

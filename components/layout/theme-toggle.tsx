@@ -17,8 +17,18 @@ export function ThemeToggle() {
       whileTap={reduceMotion ? undefined : { scale: 0.94 }}
     >
       <span className="theme-thumb">
-        <Sun className="theme-sun" aria-hidden="true" size={20} strokeWidth={1.35} />
-        <Moon className="theme-moon" aria-hidden="true" size={19} strokeWidth={1.5} />
+        <Sun
+          className="theme-sun"
+          aria-hidden="true"
+          size={20}
+          strokeWidth={1.35}
+        />
+        <Moon
+          className="theme-moon"
+          aria-hidden="true"
+          size={19}
+          strokeWidth={1.5}
+        />
       </span>
     </motion.button>
   );

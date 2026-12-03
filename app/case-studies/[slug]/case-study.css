@@ -33,10 +33,9 @@
   color: var(--case-caption);
 } */
 
-.case-heading p{
+.case-heading p {
   color: var(--case-caption);
 }
-
 
 .case-heading p {
   margin-top: 5px;
@@ -84,7 +83,6 @@
 .case-facts dd {
   margin-top: 5px;
   color: var(--case-caption);
-
 }
 
 .case-hero,
@@ -544,7 +542,7 @@
   padding: 6%;
 }
 
-.case-art-design-board .case-image:nth-child(n+3) {
+.case-art-design-board .case-image:nth-child(n + 3) {
   grid-column: span 2;
   justify-self: start;
   width: 78%;

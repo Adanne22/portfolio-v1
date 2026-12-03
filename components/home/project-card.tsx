@@ -13,8 +13,14 @@ export function ProjectCard({
   const TileIcon = tile?.kind === "visual" ? Eye : BookOpen;
 
   return (
-    <article className={tile ? "project-card work-tile" : "project-card"} data-surface={tile?.surface} data-grain-trigger>
-      <div className="project-preview" aria-hidden="true">{children}</div>
+    <article
+      className={tile ? "project-card work-tile" : "project-card"}
+      data-surface={tile?.surface}
+      data-grain-trigger
+    >
+      <div className="project-preview" aria-hidden="true">
+        {children}
+      </div>
       <div className="project-caption">
         {tile ? (
           <h3 className="work-tile-title">
@@ -26,12 +32,19 @@ export function ProjectCard({
             <h3 className="project-company">{company}</h3>
             <p className="project-subtitle">
               <span>{title}</span>
-              {dates && <><span aria-hidden="true">·</span><span>{dates}</span></>}
+              {dates && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{dates}</span>
+                </>
+              )}
             </p>
           </>
         )}
       </div>
-      {href && <ProjectLink href={href} label={`View ${company} project: ${title}`} />}
+      {href && (
+        <ProjectLink href={href} label={`View ${company} project: ${title}`} />
+      )}
     </article>
   );
 }
