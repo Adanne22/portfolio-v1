@@ -15,6 +15,7 @@ export function HomeIntro({
         designing lovable, data-driven experiences across fintech, health-tech,
         SaaS and complex products systems.
       </p>
+
       <div className="intro-actions">
         <ReachOut href={contact} />
         <a

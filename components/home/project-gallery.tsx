@@ -1,6 +1,6 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
+// import { Pause, Play } from "lucide-react";
 import { type ReactNode, useState } from "react";
 
 export function ProjectGallery({ children }: { children: ReactNode }) {
@@ -20,7 +20,7 @@ export function ProjectGallery({ children }: { children: ReactNode }) {
           </div>
         </div>
       </div>
-      
+
       {/* <button
         type="button"
         className="pill pill-outline project-gallery-toggle"
