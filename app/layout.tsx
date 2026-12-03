@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import SmoothScroll from "./smooth-scroll";
+import { ThemeProvider } from "next-themes";
+import SmoothScroll from "@/components/layout/smooth-scroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,10 +9,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
         <SmoothScroll />
-        {children}
+        <ThemeProvider attribute="data-theme" defaultTheme="system" storageKey="portfolio-theme">
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

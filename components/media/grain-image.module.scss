@@ -1,0 +1,31 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  opacity: 0;
+}
+
+:where(.image) {
+  object-fit: cover;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .image {
+    opacity: 1;
+  }
+
+  .canvas {
+    display: none;
+  }
+}
