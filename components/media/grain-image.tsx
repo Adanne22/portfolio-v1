@@ -17,7 +17,9 @@ function createRenderer(
   step: number,
   grain: number,
 ) {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // Match CSS pixels on touch devices to keep simultaneous mockup reveals lightweight.
+  const maxDpr = window.matchMedia("(pointer: coarse)").matches ? 1 : 2;
+  const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
   const width = (canvas.width = Math.round(image.clientWidth * dpr));
   const height = (canvas.height = Math.round(image.clientHeight * dpr));
   const sample = document.createElement("canvas");
@@ -45,8 +47,14 @@ function createRenderer(
   const offsetX = (width - drawWidth) * (positionX ?? 0.5);
   const offsetY = (height - drawHeight) * (positionY ?? 0.5);
 
-  sampleContext.drawImage(image, offsetX, offsetY, drawWidth, drawHeight);
-  const pixels = sampleContext.getImageData(0, 0, width, height).data;
+  let pixels;
+  try {
+    sampleContext.drawImage(image, offsetX, offsetY, drawWidth, drawHeight);
+    pixels = sampleContext.getImageData(0, 0, width, height).data;
+  } finally {
+    sample.width = 0;
+    sample.height = 0;
+  }
   const spacing = Math.max(2, Math.round(step * dpr));
   const size = Math.max(2, Math.round(grain * dpr));
   const centerX = width / 2;
@@ -139,7 +147,9 @@ export default function GrainImage({
     const mockup = wrapper.closest<HTMLElement>("[data-grain-mockup]");
     let trigger: ScrollTrigger | undefined;
     let timeline: gsap.core.Timeline | undefined;
+    let decoding = false;
     let finished = false;
+    let disposed = false;
 
     function stopObserving() {
       sizeObserver.disconnect();
@@ -167,13 +177,39 @@ export default function GrainImage({
       canvas.height = 0;
     }
 
-    function playIfReady() {
-      if (finished || timeline || !image.complete || !wrapper.clientWidth)
-        return;
+    function canReveal() {
+      if (
+        disposed ||
+        finished ||
+        timeline ||
+        !image.complete ||
+        !wrapper.clientWidth
+      ) {
+        return false;
+      }
       const bounds = card.getBoundingClientRect();
-      if (bounds.bottom <= 0 || bounds.top > window.innerHeight * 0.85) return;
+      return bounds.bottom > 0 && bounds.top <= window.innerHeight * 0.85;
+    }
+
+    async function playIfReady() {
+      if (decoding || !canReveal()) return;
       if (!image.naturalWidth) {
         showImage();
+        return;
+      }
+
+      const currentSrc = image.currentSrc;
+      decoding = true;
+      try {
+        await image.decode();
+      } catch {
+        // Decoding can be interrupted when the browser switches responsive sources.
+      } finally {
+        decoding = false;
+      }
+      if (!canReveal()) return;
+      if (image.currentSrc !== currentSrc) {
+        void playIfReady();
         return;
       }
 
@@ -181,25 +217,24 @@ export default function GrainImage({
       try {
         render = createRenderer(canvas, image, step, grain);
       } catch {
-        // Sampling can fail when a remote image does not grant canvas access.
-        showImage();
-        return;
-      }
-      if (!render) {
-        showImage();
-        return;
+        // Keep a visible reveal when the browser cannot sample the image.
       }
 
-      const state = { progress: 0 };
-      const crossfade = { duration: 0.35, ease: "power1.inOut" };
-      timeline = gsap
-        .timeline({ delay, onComplete: showImage })
-        .to(state, {
+      const crossfade = {
+        duration: render ? 0.35 : 0.55,
+        ease: "power1.inOut",
+      };
+      timeline = gsap.timeline({ delay, onComplete: showImage });
+      if (render) {
+        const state = { progress: 0 };
+        timeline.to(state, {
           progress: 1,
           duration: 1.1,
           ease: "none",
           onUpdate: () => render(state.progress),
-        })
+        });
+      }
+      timeline
         .to(image, { opacity: 1, ...crossfade })
         .to(canvas, { opacity: 0, ...crossfade }, "<");
 
@@ -260,6 +295,7 @@ export default function GrainImage({
     reducedMotion.addEventListener("change", onMotionChange);
 
     return () => {
+      disposed = true;
       stopObserving();
       timeline?.kill();
       resetLayers();
