@@ -59,7 +59,8 @@ function createRenderer(
   const size = Math.max(2, Math.round(grain * dpr));
   const centerX = width / 2;
   const centerY = height / 2;
-  const jitter = width * 0.4;
+  const jitterX = width * 0.72;
+  const jitterY = height * 0.65;
   const grains: {
     x: number;
     y: number;
@@ -74,12 +75,14 @@ function createRenderer(
       const index = (y * width + x) * 4;
       if (pixels[index + 3] < 60) continue;
 
-      const zoom = 1.6 + Math.random() * 2.6;
+      const zoom = 1.35 + Math.random() * 4.05;
       grains.push({
         x,
         y,
-        startX: centerX + (x - centerX) * zoom + (Math.random() - 0.5) * jitter,
-        startY: centerY + (y - centerY) * zoom + (Math.random() - 0.5) * jitter,
+        startX:
+          centerX + (x - centerX) * zoom + (Math.random() - 0.5) * jitterX,
+        startY:
+          centerY + (y - centerY) * zoom + (Math.random() - 0.5) * jitterY,
         delay: Math.random() * 0.4,
         color:
           pixels[index] | (pixels[index + 1] << 8) | (pixels[index + 2] << 16),
