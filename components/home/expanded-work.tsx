@@ -47,7 +47,7 @@ function DevicePreview({
   delay: number;
 }) {
   return (
-    <div className={`work-device work-device-${kind}`}>
+    <div className={`work-device work-device-${kind}`} data-grain-mockup>
       <Asset asset={frame} sizes={tileSizes} />
       <div className="work-device-screen">
         <Asset asset={screen} alt={alt} sizes={tileSizes} grainDelay={delay} />

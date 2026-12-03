@@ -136,6 +136,7 @@ export default function GrainImage({
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const card = wrapper.closest("[data-grain-trigger]") ?? wrapper;
+    const mockup = wrapper.closest<HTMLElement>("[data-grain-mockup]");
     let trigger: ScrollTrigger | undefined;
     let timeline: gsap.core.Timeline | undefined;
     let finished = false;
@@ -146,6 +147,13 @@ export default function GrainImage({
       trigger = undefined;
     }
 
+    function resetLayers() {
+      gsap.set([image, canvas], { clearProps: "opacity" });
+      mockup?.style.removeProperty("--grain-frame-opacity");
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+
     function showImage() {
       finished = true;
       stopObserving();
@@ -153,6 +161,7 @@ export default function GrainImage({
       timeline = undefined;
       gsap.set(image, { opacity: 1 });
       gsap.set(canvas, { opacity: 0 });
+      if (mockup) gsap.set(mockup, { "--grain-frame-opacity": 1 });
       canvas.width = 0;
       canvas.height = 0;
     }
@@ -181,6 +190,7 @@ export default function GrainImage({
       }
 
       const state = { progress: 0 };
+      const crossfade = { duration: 0.35, ease: "power1.inOut" };
       timeline = gsap
         .timeline({ delay, onComplete: showImage })
         .to(state, {
@@ -189,8 +199,12 @@ export default function GrainImage({
           ease: "none",
           onUpdate: () => render(state.progress),
         })
-        .to(image, { opacity: 1, duration: 0.35, ease: "power1.inOut" })
-        .to(canvas, { opacity: 0, duration: 0.35, ease: "power1.inOut" }, "<");
+        .to(image, { opacity: 1, ...crossfade })
+        .to(canvas, { opacity: 0, ...crossfade }, "<");
+
+      if (mockup) {
+        timeline.to(mockup, { "--grain-frame-opacity": 1, ...crossfade }, "<");
+      }
     }
 
     function syncVisibility() {
@@ -198,9 +212,7 @@ export default function GrainImage({
         if (timeline) {
           timeline.kill();
           timeline = undefined;
-          gsap.set([image, canvas], { clearProps: "opacity" });
-          canvas.width = 0;
-          canvas.height = 0;
+          resetLayers();
         }
         trigger?.kill();
         trigger = undefined;
@@ -237,9 +249,7 @@ export default function GrainImage({
     return () => {
       stopObserving();
       timeline?.kill();
-      gsap.set([image, canvas], { clearProps: "opacity" });
-      canvas.width = 0;
-      canvas.height = 0;
+      resetLayers();
       image.removeEventListener("load", playIfReady);
       image.removeEventListener("error", showImage);
       reducedMotion.removeEventListener("change", onMotionChange);

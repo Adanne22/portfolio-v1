@@ -36,7 +36,10 @@ export function PhoneMockup({
   className?: string;
 }) {
   return (
-    <div className={`phone ${className}`.trim()}>
+    <div
+      className={`phone ${className}`.trim()}
+      data-grain-mockup={grainDelay !== undefined || undefined}
+    >
       <Asset asset={frame} sizes={sizes} />
       <div className="phone-screen">
         <Asset asset={asset} alt={alt} sizes={sizes} grainDelay={grainDelay} />

@@ -62,7 +62,7 @@ function PhoneStrip({
 function WebsiteMockups({ delay }: { delay: number }) {
   return (
     <div className="website-mockups">
-      <div className="website-phone">
+      <div className="website-phone" data-grain-mockup>
         <Asset
           asset="mockup-iphone-16-pro-angled-frame"
           sizes="(max-width: 640px) 17vw, 177px"
@@ -76,7 +76,7 @@ function WebsiteMockups({ delay }: { delay: number }) {
           />
         </div>
       </div>
-      <div className="website-display">
+      <div className="website-display" data-grain-mockup>
         <Asset
           asset="mockup-studio-display-frame"
           sizes="(max-width: 640px) 62vw, 664px"
