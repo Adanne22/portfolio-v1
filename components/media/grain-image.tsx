@@ -142,7 +142,8 @@ export default function GrainImage({
     let finished = false;
 
     function stopObserving() {
-      observer.disconnect();
+      sizeObserver.disconnect();
+      viewportObserver.disconnect();
       trigger?.kill();
       trigger = undefined;
     }
@@ -220,13 +221,20 @@ export default function GrainImage({
       }
       if (trigger || finished) return;
 
-      trigger = ScrollTrigger.create({
+      const nextTrigger = ScrollTrigger.create({
         trigger: card,
         start: "top 85%",
         end: "bottom top",
         onEnter: playIfReady,
         onEnterBack: playIfReady,
+        onUpdate: playIfReady,
+        onRefresh: playIfReady,
       });
+      if (finished) {
+        nextTrigger.kill();
+        return;
+      }
+      trigger = nextTrigger;
       playIfReady();
     }
 
@@ -234,12 +242,17 @@ export default function GrainImage({
       if (reducedMotion.matches) showImage();
     }
 
+    // Recheck actual visibility when a touch scroll or browser toolbar moves the viewport.
+    const viewportObserver = new IntersectionObserver(playIfReady, {
+      rootMargin: `0px 0px -${Math.round(window.innerHeight * 0.15)}px 0px`,
+    });
     // Selected and All work share the page, but their cards alternate visibility.
-    const observer = new ResizeObserver(syncVisibility);
+    const sizeObserver = new ResizeObserver(syncVisibility);
     if (reducedMotion.matches) {
       showImage();
     } else {
-      observer.observe(wrapper);
+      viewportObserver.observe(card);
+      sizeObserver.observe(wrapper);
       syncVisibility();
     }
     image.addEventListener("load", playIfReady);
