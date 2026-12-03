@@ -20,7 +20,8 @@ export function ProjectGallery({ children }: { children: ReactNode }) {
           </div>
         </div>
       </div>
-      <button
+      
+      {/* <button
         type="button"
         className="pill pill-outline project-gallery-toggle"
         aria-label={paused ? "Play project marquee" : "Pause project marquee"}
@@ -31,7 +32,7 @@ export function ProjectGallery({ children }: { children: ReactNode }) {
         ) : (
           <Pause aria-hidden="true" size={16} />
         )}
-      </button>
+      </button> */}
     </div>
   );
 }
